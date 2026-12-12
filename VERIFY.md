@@ -57,7 +57,7 @@ Names below are in the namespace `SpecialNumbers`. Each link points to a source 
 | All real slopes, positive order, arbitrary constant real coefficients, digits of magnitude alone | [`kimberling23`](SpecialNumbers/Answer.lean) |
 | All real slopes, monic integer recurrence, signed digits, least code | [`Codes.answer`, `Codes.selected_monotone`, `Codes.recover_least`](SpecialNumbers/Selection.lean) |
 | Exact code and multiplier tests | [`Codes.Trial` and `Codes.firstCode`](SpecialNumbers/Codes.lean), [`Fast.mask_iff`](SpecialNumbers/Interval.lean) |
-| Actual floor values and strictly increasing indices when $\lvert r\rvert>1$ | [`Codes.residue_correction`](SpecialNumbers/Endpoints.lean), [`Codes.learn_indices`](SpecialNumbers/Recovery.lean) |
+| Actual floor values and strictly increasing indices when $\lvert r\rvert\gt1$ | [`Codes.residue_correction`](SpecialNumbers/Endpoints.lean), [`Codes.learn_indices`](SpecialNumbers/Recovery.lean) |
 | Matrix criterion, integer recurrence, polynomially capped statistic | [`bounded_score_iff`](SpecialNumbers/Score.lean), [`integer_bounded_score_iff`](SpecialNumbers/Coefficients.lean), [`positive_order_stabilization`](SpecialNumbers/Prefix.lean) |
 | Same finite answer via invertible seeds | [`Fast.short_seed`](SpecialNumbers/Minimal.lean), [`Fast.fastCost_eq`](SpecialNumbers/Seeds.lean) |
 | Recurrent indices as well as values, degree bound | [`recurrent_indices_and_values_iff`](SpecialNumbers/Synchronized.lean), [`algebraic_shared_order`](SpecialNumbers/Algebraic.lean) |

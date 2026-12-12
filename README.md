@@ -8,23 +8,23 @@
 
 From the integer part and the first $n$ binary fractional digits of $|r|$, compute the nondecreasing integer $J_n$ below. Then
 
-$$
+```math
 \boxed{\quad r\text{ is special}\quad\Longleftrightarrow\quad J_n\text{ eventually stops changing}.\quad}
-$$
+```
 
 There is no order, sequence or set of coefficients to supply. Each stage costs polynomial time in the input length. The limit condition matters. Outside $[-1,1]$, **every finite prefix has both kinds of continuation**, even among Liouville numbers with polynomial-time computable digits.
 
-For the version that ignores the sign put $c=0$. For a version that also recovers indices for the given sign, take $c=1$ if $r<0$ and $c=0$ otherwise. Write $z=\lfloor2^n|r|\rfloor$, $L=z/2^n$, $U=(z+1)/2^n$. A positive integer $q$ is allowed when $L\le1$ or the interval
+For the version that ignores the sign put $c=0$. For a version that also recovers indices for the given sign, take $c=1$ if $r\lt0$ and $c=0$ otherwise. Write $z=\lfloor2^n|r|\rfloor$, $L=z/2^n$, $U=(z+1)/2^n$. A positive integer $q$ is allowed when $L\le1$ or the interval
 
-$$
+```math
 \left[\max\left(1,\frac{q-c}{U}\right),\ \min\left(q,\frac{q+1-c}{L}\right)\right]
-$$
+```
 
 contains an integer.
 
 1. Try $j=1,\ldots,n$. Read its set-bit positions in increasing order, starting the units bit at one. Require an even, nonzero count $2d$. Denote the positions by $w_0,\ldots,w_{2d-1}$.
-2. Require $G=(w_{i+k})_{i,k<d}$ to be invertible. Solve $Ga=(w_{i+d})_{i<d}$ over the rationals.
-3. Append $n$ terms by $w_{i+d}=\sum_{k<d}a_k w_{i+k}$ for $d\le i<d+n$. Require the entire block to be strictly increasing and to consist of allowed positive integers.
+2. Require $`G=(w_{i+k})_{i,k\lt d}`$ to be invertible. Solve $`Ga=(w_{i+d})_{i\lt d}`$ over the rationals.
+3. Append $n$ terms by $w_{i+d}=\sum_{k\lt d}a_k w_{i+k}$ for $d\le i\lt d+n$. Require the entire block to be strictly increasing and to consist of allowed positive integers.
 
 Return the first passing $j$, or $n+1$ if none passes. This is $J_n$. The [proof](SHORT.md) explains why the first $2d$ values at minimal order recover the recurrence, how the closed endpoint tests work and why either sign convention answers the question. The first two pages of the [PDF](output/pdf/SpecialNumbers.pdf) give a self-contained solution.
 

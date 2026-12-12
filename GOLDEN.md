@@ -12,33 +12,33 @@ In fact $J_n=\min(n+1,j)$ for every $n\ge64$ in the respective row. Both rows co
 ## Why the two seeds work forever
 
 The identity
-$$
+```math
  \varphi F_n-F_{n+1}=-(1-\varphi)^n
-$$
+```
 follows by induction from $\varphi^2=\varphi+1$. In particular
-$$
+```math
  \lfloor \varphi F_{2i+1}\rfloor=F_{2i+2},\qquad
  \lfloor-\varphi(F_{i+2}+1)\rfloor=-(F_{i+3}+2).
-$$
-The first discrepancy lies strictly between zero and one. For the second it is $2-\varphi+(1-\varphi)^{i+2}$, positive and at most $2(2-\varphi)<1$. The two magnitude sequences satisfy respectively
-$$
+```
+The first discrepancy lies strictly between zero and one. For the second it is $2-\varphi+(1-\varphi)^{i+2}$, positive and at most $2(2-\varphi)\lt1$. The two magnitude sequences satisfy respectively
+```math
  q_{i+2}=-q_i+3q_{i+1},\qquad q_{i+3}=-q_i+2q_{i+2}.
-$$
+```
 For the second relation one can multiply the Fibonacci polynomial by $X-1$. The leading Hankel determinants are $-1$ and $2$, respectively. Thus the codes of the displayed seeds recover the entire sequences and pass at all precisions. The positive example itself is classical, see [Sources](SOURCES.md).
 
 The Lean theorems [`Golden.plus_forever` and `Golden.minus_forever`](SpecialNumbers/Golden.lean) prove the infinite assertions, including the exact code numbers. The latter example also has an order-two witness
-$$
+```math
  \lfloor-\varphi F_{2i+2}\rfloor=-F_{2i+3}
-$$
+```
 by the same identity. The theorem `Golden.minus_two` verifies the order bound. Thus **minimizing the code does not minimize the order**. The width-three code generates a word that cannot satisfy a second-order relation, since its leading $3\times3$ Hankel matrix is nonsingular. The existence of an order-two witness by itself says nothing about possible order-one witnesses.
 
 ## Why nothing smaller can work
 
 At $n=64$ the magnitude prefix is $z=29847458893032750101$, certified by
-$$
+```math
  0\le 2z-2^{64},\qquad
  (2z-2^{64})^2\le 5\cdot 2^{128}<(2z+2-2^{64})^2.
-$$
+```
 Take as upper bound $j$ the code in the relevant row. Every code through $j$ uses positions at most the bit length of $j$. All its positions must be allowed at this precision. The surviving positions in these ranges are
 
 * for $\varphi$, $1,3,4,6,8,9,11,12,14,16,17,19,21$,
@@ -48,7 +48,7 @@ Take every nonempty subset of even size whose code is at most $j$. There are 2,0
 
 The finite assertion uses [a reproducible exact computation](scripts/golden.py). One enumeration uses combinations of the retained positions and the other iterates over all submasks. The two tests use exact rational elimination and integer Cramer determinants by Laplace expansion, with separate implementations of the interval comparisons. This part is checked by Python. The infinite part above is independently proved in Lean.
 
-By nesting, no smaller code can pass at any later precision. Consequently $J_n$ from $n=64$ onward is the fallback $n+1$ until $j$ becomes available, and is $j$ thereafter. At $n=j-1$ the fallback already equals $j$. Before that stage $J_n\le n+1<j$.
+By nesting, no smaller code can pass at any later precision. Consequently $J_n$ from $n=64$ onward is the fallback $n+1$ until $j$ becomes available, and is $j$ thereafter. At $n=j-1$ the fallback already equals $j$. Before that stage $J_n\le n+1\lt j$.
 
 ## Reproduce
 
